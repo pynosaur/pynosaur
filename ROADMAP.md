@@ -1,8 +1,9 @@
 # Roadmap
 
-## Current Release (v0.2.0)
+## Released
 
 - **pget** - Package manager (Python Gets)
+- **blue** - Simple Python linter with YAML configuration
 - **see** - File viewer with slicing & highlighting
 - **purl** - Pure Python URL transfer tool
 - **yday** - Current day of year (1-366)
@@ -10,12 +11,30 @@
 - **sock** - Socket communication tool (send/receive messages and files)
 - **path** - File and directory finder powered by pathlib
 - **pyle** - Interactive disk usage explorer with curses TUI
+- **pyng** - Pure Python network ping with colorized output
+- **clock** - Terminal clock, stopwatch, and timer
+- **redo** - Repeat a command N times with timing summary
+- **matrix** - Matrix digital rain effect
+- **angman** - Terminal Pac-Man with authentic arcade mechanics
 
-## Future
+## Newest
 
-More tools are in the works! The Pynosaur ecosystem is actively growing with new explorations of classic Unix concepts.
+Twelve small tools, each grown out of one that already existed.
 
-Stay tuned for updates.
+| Tool | What it does | Grown from |
+|------|--------------|------------|
+| **epoch** | Convert between Unix timestamps and dates | yday, clock |
+| **octet** | Hex dump of any file or stream | see |
+| **hunk** | Colored unified diff of two files | see |
+| **glyph** | Inspect Unicode characters: code point, bytes, name | see, matrix |
+| **radix** | Convert integers between bases 2 to 36 | matrix |
+| **entropy** | Shannon entropy of files, streams, and strings | matrix, ttm2k |
+| **nonce** | Secure random tokens, UUIDs, and passwords | ttm2k |
+| **digest** | Compute and verify file checksums | purl |
+| **resolve** | Hostnames to addresses and back | pyng, purl |
+| **probe** | Check whether TCP ports are open | pyng, sock |
+| **cidr** | Subnet calculator for IPv4 and IPv6 | pyng, sock |
+| **sigma** | Summary statistics for a stream of numbers | redo |
 
 ## Philosophy
 

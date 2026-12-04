@@ -1,3 +1,4 @@
+
 - name: angman
   version: "0.2.5"
   description: Terminal Pac-Man with authentic arcade mechanics
@@ -6,17 +7,49 @@
   version: "0.12.0"
   description: Simple Python linter with YAML configuration
 
+- name: cidr
+  version: "0.1.0"
+  description: Subnet calculator for IPv4 and IPv6 CIDR blocks
+
 - name: clock
   version: "0.1.5"
   description: Terminal clock, stopwatch, and timer with curses TUI
+
+- name: digest
+  version: "0.1.0"
+  description: Compute and verify cryptographic file checksums
 
 - name: doc
   version: "0.1.3"
   description: Documentation viewer for Pynosaur CLI tools
 
+- name: entropy
+  version: "0.1.0"
+  description: Measure the Shannon entropy of files, streams, and strings
+
+- name: epoch
+  version: "0.1.0"
+  description: Convert between Unix timestamps and human-readable dates
+
+- name: glyph
+  version: "0.1.0"
+  description: Inspect Unicode characters: code point, UTF-8 bytes, and name
+
+- name: hunk
+  version: "0.1.0"
+  description: Show the differences between two files as colored unified hunks
+
 - name: matrix
   version: "1.2.0"
   description: Matrix digital rain effect for your terminal
+
+- name: nonce
+  version: "0.1.0"
+  description: Generate cryptographically secure random tokens, UUIDs, and passwords
+
+- name: octet
+  version: "0.1.0"
+  description: Hex dump of any file or stream, byte by byte
 
 - name: path
   version: "0.1.2"
@@ -25,6 +58,10 @@
 - name: pget
   version: "0.2.9"
   description: Package manager for standalone Python CLI tools
+
+- name: probe
+  version: "0.1.0"
+  description: Check whether TCP ports are open, closed, or filtered
 
 - name: purl
   version: "0.2.1"
@@ -38,13 +75,25 @@
   version: "0.1.1"
   description: Pure Python network ping with colorized output
 
+- name: radix
+  version: "0.1.0"
+  description: Convert integers between number bases (2 to 36)
+
 - name: redo
   version: "0.2.1"
   description: Repeat a command N times with timing summary
 
+- name: resolve
+  version: "0.1.0"
+  description: Resolve hostnames to addresses and addresses back to hostnames
+
 - name: see
   version: "0.1.2"
   description: Display file contents with slicing and emphasis
+
+- name: sigma
+  version: "0.1.0"
+  description: Summary statistics for a stream of numbers
 
 - name: sock
   version: "0.1.2"

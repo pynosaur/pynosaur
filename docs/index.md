@@ -20,10 +20,24 @@ Simple Python linter with YAML configuration. Checks style, version consistency,
 
 ---
 
+### [cidr](/cidr/) — Subnet Calculator
+Network, netmask, broadcast, usable host range, and host count for any IPv4 or IPv6 block. Also answers whether an address is inside a block.
+- **Equivalent:** `ipcalc`
+- **Install:** `pget install cidr`
+
+---
+
 ### [clock](/clock/) — Terminal Clock
 Terminal clock, stopwatch, and timer with a curses TUI.
 - **Equivalent:** `tty-clock`
 - **Install:** `pget install clock`
+
+---
+
+### [digest](/digest/) — File Checksums
+Compute and verify file checksums. SHA-256 by default, with MD5, SHA-1, SHA-2, SHA-3, and BLAKE2 one flag away.
+- **Equivalent:** `shasum` / `md5sum`
+- **Install:** `pget install digest`
 
 ---
 
@@ -34,10 +48,52 @@ Browse and read documentation for Pynosaur tools from the terminal.
 
 ---
 
+### [entropy](/entropy/) — Shannon Entropy Meter
+Measure the Shannon entropy of files, streams, and strings in bits per byte. Tells text from binaries from compressed or encrypted data.
+- **Equivalent:** `ent`
+- **Install:** `pget install entropy`
+
+---
+
+### [epoch](/epoch/) — Unix Time Converter
+Convert Unix timestamps to dates and ISO 8601 dates back to timestamps. With no argument it prints the current Unix time.
+- **Equivalent:** `date +%s`
+- **Install:** `pget install epoch`
+
+---
+
+### [glyph](/glyph/) — Unicode Inspector
+Inspect every character of a text: code point, UTF-8 bytes, category, and official Unicode name. Finds invisible spaces and look-alike letters.
+- **Equivalent:** `uniname`
+- **Install:** `pget install glyph`
+
+---
+
+### [hunk](/hunk/) — File Diff
+Show the differences between two files as colored unified hunks. Output is a standard unified diff that works with `patch`.
+- **Equivalent:** `diff -u`
+- **Install:** `pget install hunk`
+
+---
+
 ### [matrix](/matrix/) — Matrix Digital Rain
 Matrix digital rain effect for your terminal. Customizable speed, density, and colors.
 - **Equivalent:** `cmatrix`
 - **Install:** `pget install matrix`
+
+---
+
+### [nonce](/nonce/) — Random Token Generator
+Generate cryptographically secure random tokens, UUIDs, and passwords from the operating system generator.
+- **Equivalent:** `openssl rand` / `uuidgen`
+- **Install:** `pget install nonce`
+
+---
+
+### [octet](/octet/) — Hex Dump
+Hex dump of any file or stream: offset, bytes in hexadecimal, and printable ASCII, with skip and length controls.
+- **Equivalent:** `hexdump -C` / `xxd`
+- **Install:** `pget install octet`
 
 ---
 
@@ -52,6 +108,13 @@ Find files and directories with glob patterns, depth control (layers), size filt
 Install, update, and manage Pynosaur tools from the command line. The backbone of the ecosystem.
 - **Equivalent:** `apt` / `brew`
 - **Install:** `git clone https://github.com/pynosaur/pget.git && cd pget && bazel build //:pget_bin`
+
+---
+
+### [probe](/probe/) — TCP Port Probe
+Check whether TCP ports are open, closed, or filtered with one ordinary handshake per port. No root required.
+- **Equivalent:** `nc -z`
+- **Install:** `pget install probe`
 
 ---
 
@@ -76,6 +139,13 @@ Pure Python network ping with colorized output. No root required.
 
 ---
 
+### [radix](/radix/) — Base Converter
+Convert integers between number bases 2 to 36. Shows binary, octal, decimal, and hexadecimal side by side.
+- **Equivalent:** `bc` (ibase/obase)
+- **Install:** `pget install radix`
+
+---
+
 ### [redo](/redo/) — Command Repeater
 Repeat a command N times with timing summary and statistics.
 - **Equivalent:** `watch` / `repeat`
@@ -83,10 +153,24 @@ Repeat a command N times with timing summary and statistics.
 
 ---
 
+### [resolve](/resolve/) — Hostname Resolver
+Resolve hostnames to addresses and addresses back to hostnames through the system resolver.
+- **Equivalent:** `host` / `getent hosts`
+- **Install:** `pget install resolve`
+
+---
+
 ### [see](/see/) — File Viewer
 View files with line numbers, slicing, and syntax highlighting. A modern take on `cat`.
 - **Equivalent:** `cat`
 - **Install:** `pget install see`
+
+---
+
+### [sigma](/sigma/) — Summary Statistics
+Count, sum, min, max, mean, median, standard deviation, and percentiles for a stream of numbers.
+- **Equivalent:** `datamash`
+- **Install:** `pget install sigma`
 
 ---
 
