@@ -33,7 +33,7 @@
 
 - name: glyph
   version: "0.1.0"
-  description: Inspect Unicode characters: code point, UTF-8 bytes, and name
+  description: Inspect Unicode characters by code point, UTF-8 bytes, and name
 
 - name: hunk
   version: "0.1.0"
