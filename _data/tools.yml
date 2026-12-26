@@ -99,10 +99,6 @@
   version: "0.1.2"
   description: Send and receive data over TCP sockets
 
-- name: ttm2k
-  version: "0.1.1"
-  description: Encrypted terminal messenger in the style of the year 2000
-
 - name: yday
   version: "0.1.4"
   description: Print the current day of the year

@@ -22,7 +22,6 @@ permalink: /roadmap/
 - **redo** - Repeat a command N times with timing summary
 - **matrix** - Matrix digital rain effect
 - **angman** - Terminal Pac-Man with authentic arcade mechanics
-- **ttm2k** - Encrypted terminal messenger in the style of the year 2000
 
 ## Newest
 
@@ -35,8 +34,8 @@ Twelve small tools, each grown out of one that already existed.
 | **hunk** | Colored unified diff of two files | see |
 | **glyph** | Inspect Unicode characters: code point, bytes, name | see, matrix |
 | **radix** | Convert integers between bases 2 to 36 | matrix |
-| **entropy** | Shannon entropy of files, streams, and strings | matrix, ttm2k |
-| **nonce** | Secure random tokens, UUIDs, and passwords | ttm2k |
+| **entropy** | Shannon entropy of files, streams, and strings | matrix |
+| **nonce** | Secure random tokens, UUIDs, and passwords | - |
 | **digest** | Compute and verify file checksums | purl |
 | **resolve** | Hostnames to addresses and back | pyng, purl |
 | **probe** | Check whether TCP ports are open | pyng, sock |

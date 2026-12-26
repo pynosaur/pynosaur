@@ -181,13 +181,6 @@ Send and receive messages and files over TCP sockets. Supports interactive chat,
 
 ---
 
-### [ttm2k](/ttm2k/) — Encrypted Terminal Messenger
-Talk To Me 2000. An instant messenger for the terminal in the style of the year 2000, with buddy lists, nudges, and messages encrypted between the two people talking.
-- **Equivalent:** MSN Messenger
-- **Install:** `pget install ttm2k`
-
----
-
 ### [yday](/yday/) — Day of Year
 Display the current day of the year (1-366). Simple, fast, useful.
 - **Equivalent:** `date +%j`
