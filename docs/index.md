@@ -107,7 +107,7 @@ Find files and directories with glob patterns, depth control (layers), size filt
 ### [pget](/pget/) — Package Manager
 Install, update, and manage Pynosaur tools from the command line. The backbone of the ecosystem.
 - **Equivalent:** `apt` / `brew`
-- **Install:** `git clone https://github.com/pynosaur/pget.git && cd pget && bazel build //:pget_bin`
+- **Install:** `git clone https://github.com/pynosaur/pget.git && cd pget && python3 app/main.py install pget`
 
 ---
 
@@ -178,6 +178,13 @@ Count, sum, min, max, mean, median, standard deviation, and percentiles for a st
 Send and receive messages and files over TCP sockets. Supports interactive chat, one-shot messages, and file transfer.
 - **Equivalent:** `netcat` / `telnet`
 - **Install:** `pget install sock`
+
+---
+
+### [ttm2k](/ttm2k/) — Encrypted Terminal Messenger
+Talk To Me 2000. An instant messenger for the terminal in the style of the year 2000, with buddy lists, nudges, and messages encrypted between the two people talking.
+- **Equivalent:** MSN Messenger
+- **Install:** `pget install ttm2k`
 
 ---
 

@@ -16,6 +16,7 @@
 - **redo** - Repeat a command N times with timing summary
 - **matrix** - Matrix digital rain effect
 - **angman** - Terminal Pac-Man with authentic arcade mechanics
+- **ttm2k** - Encrypted terminal messenger in the style of the year 2000
 
 ## Newest
 

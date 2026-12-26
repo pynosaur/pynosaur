@@ -34,17 +34,23 @@ Pynosaur is an ecosystem of lightweight command-line tools built for **learning,
 - **Pure Python exploration** - No external dependencies, just the standard library
 - **Training ground** - Practice software design and Unix philosophy
 
+## Used in Real Work
+
+Pynosaur is educational first. It has also been used on real projects at large companies, including in the cybersecurity industry, on machines where `apt`, `pip` and PyPI were not available.
+
 ## Quick Start
 
-Install **pget** (Python Gets), the package manager for the Pynosaur ecosystem:
+Install **pget** (Python Gets), the package manager for the Pynosaur ecosystem. All it needs is Python 3:
 
 ```bash
-# Clone and build pget
 git clone https://github.com/pynosaur/pget.git
-cd pget && bazel build //:pget_bin
-cp bazel-bin/pget ~/.pget/bin/
-export PATH="$HOME/.pget/bin:$PATH"
+cd pget
+python3 app/main.py install pget
+```
 
+pget installs itself into `~/.pget/bin` and adds that folder to your PATH. Open a new shell, then:
+
+```bash
 # Install any Pynosaur tool
 pget install see
 pget install yday
@@ -54,6 +60,8 @@ see README.md
 yday
 ```
 
+Every binary pget downloads is checked against the SHA-256 that GitHub publishes for it. If it does not match, nothing is installed.
+
 ## Philosophy
 
 Every Pynosaur tool follows these principles:
@@ -61,8 +69,9 @@ Every Pynosaur tool follows these principles:
 1. **Pure Python** - Standard library only, no external dependencies
 2. **Educational** - Learn by building real, usable tools
 3. **Exploratory** - Reimagine familiar concepts with fresh eyes
-4. **Cross-platform** - Works on macOS, Linux, and Windows
+4. **Cross-platform** - Binaries for macOS and Linux; script mode anywhere Python 3 runs
 5. **Self-contained** - Single binary, no runtime dependencies
+6. **Verified** - Nothing is installed unless its checksum matches
 
 ## Why Pynosaur?
 
@@ -88,7 +97,9 @@ MIT Licensed
 ---
 
 <p align="center">
-  Developed by <a href="https://github.com/vvrmatos">@SpacemanY2K38</a>
+  Developed by <a href="https://www.linkedin.com/in/vvrmatos">Victor Matos</a> (<a href="https://github.com/vvrmatos">@SpacemanY2K38</a>)
+  •
+  <a href="https://github.com/pynosaur">The project on GitHub</a>
   •
   <a href="https://github.com/sponsors/vvrmatos">Sponsor the developer</a>
 </p>
