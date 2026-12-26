@@ -425,6 +425,9 @@ jobs:
 
 ### `release.yml` — Auto-release
 
+Every tool uses this same file. It reads the name and version from `.program`, so nothing in it changes from one tool to the next.
+
+{% raw %}
 ```yaml
 name: Release
 
@@ -435,18 +438,80 @@ on:
       - 'app/**'
       - 'doc/**'
       - '.program'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest
+            target: darwin-arm64
+          - os: ubuntu-24.04
+            target: linux-amd64
+          - os: ubuntu-24.04-arm
+            target: linux-arm64
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Get metadata
+        id: meta
+        run: |
+          version=$(grep '^version:' .program | cut -d' ' -f2)
+          name=$(grep '^name:' .program | cut -d' ' -f2)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "asset=${name}-${version}-${{ matrix.target }}" >> "$GITHUB_OUTPUT"
+
+      - name: Install Nuitka
+        run: pip install nuitka ordered-set zstandard
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y patchelf ccache
+
+      - name: Build binary
+        run: |
+          python -m nuitka \
+            --onefile \
+            --include-data-dir=doc=doc \
+            --onefile-tempdir-spec=/tmp/nuitka-${{ steps.meta.outputs.name }}-${{ steps.meta.outputs.version }} \
+            --no-progressbar \
+            --assume-yes-for-downloads \
+            --output-filename=${{ steps.meta.outputs.asset }} \
+            app/main.py
+
+      - name: Verify binary
+        run: |
+          ./${{ steps.meta.outputs.asset }} --version
+          ./${{ steps.meta.outputs.asset }} --help
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.asset }}
+          path: ${{ steps.meta.outputs.asset }}
+
   release:
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Get version
-        id: version
+      - name: Get metadata
+        id: meta
         run: |
           version=$(grep '^version:' .program | cut -d' ' -f2)
           name=$(grep '^name:' .program | cut -d' ' -f2)
@@ -454,26 +519,51 @@ jobs:
           echo "name=$name" >> "$GITHUB_OUTPUT"
           echo "tag=v$version" >> "$GITHUB_OUTPUT"
 
-      - name: Create release
-        env:
-          GH_TOKEN: {% raw %}${{ secrets.GITHUB_TOKEN }}{% endraw %}
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist/
+
+      - name: Prepare assets
         run: |
-          tag="{% raw %}${{ steps.version.outputs.tag }}{% endraw %}"
-          name="{% raw %}${{ steps.version.outputs.name }}{% endraw %}"
-          version="{% raw %}${{ steps.version.outputs.version }}{% endraw %}"
+          mkdir -p release/
+          find dist/ -type f -exec cp {} release/ \;
+          chmod +x release/*
+          ls -la release/
+
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="${{ steps.meta.outputs.tag }}"
+          name="${{ steps.meta.outputs.name }}"
+          version="${{ steps.meta.outputs.version }}"
+
           if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" release/* --clobber
             gh release edit "$tag" \
               --title "$name $version" \
               --notes "Release $name $version"
           else
-            gh release create "$tag" \
+            gh release create "$tag" release/* \
               --title "$name $version" \
               --notes "Release $name $version" \
               --latest
           fi
 ```
+{% endraw %}
 
-When you push changes to `app/`, `doc/`, or `.program` on `main`, this workflow reads the version from `.program` and creates (or updates) a GitHub release tagged `v<version>`.
+When you push changes to `app/`, `doc/`, or `.program` on `main`, this workflow builds one binary per platform, checks that each one starts, and creates (or updates) a GitHub release tagged `v<version>`.
+
+Release files are named `<name>-<version>-<platform>`:
+
+| Platform | Built on | File |
+|----------|----------|------|
+| `darwin-arm64` | `macos-latest` | `<name>-<version>-darwin-arm64` |
+| `linux-amd64` | `ubuntu-24.04` | `<name>-<version>-linux-amd64` |
+| `linux-arm64` | `ubuntu-24.04-arm` | `<name>-<version>-linux-arm64` |
+
+GitHub publishes a SHA-256 for every file. `pget install` checks each download against it, and installs from source on a system where the binary cannot start.
 
 ---
 

@@ -56,7 +56,7 @@
   description: Find files and directories with filters and tree view
 
 - name: pget
-  version: "1.0.0"
+  version: "1.0.1"
   description: Package manager for standalone Python CLI tools
 
 - name: probe
